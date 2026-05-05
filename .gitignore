@@ -1,0 +1,20 @@
+# Java
+**/target/
+**/.bloop/
+**/.metals/
+
+# Node
+**/node_modules/
+**/dist/
+
+# IDE and OS
+**/.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
