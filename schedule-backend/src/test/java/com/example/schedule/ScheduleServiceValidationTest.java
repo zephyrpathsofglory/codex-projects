@@ -5,6 +5,7 @@ import com.example.schedule.dto.FlexDurationRequest;
 import com.example.schedule.mapper.ScheduleMapper;
 import com.example.schedule.model.ScheduleType;
 import com.example.schedule.service.FixedShiftService;
+import com.example.schedule.service.OncallScheduleGenerator;
 import com.example.schedule.service.ScheduleService;
 import org.junit.jupiter.api.Test;
 
@@ -15,7 +16,10 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.mock;
 
 class ScheduleServiceValidationTest {
-    private final ScheduleService scheduleService = new ScheduleService(mock(ScheduleMapper.class), mock(FixedShiftService.class));
+    private final ScheduleService scheduleService = new ScheduleService(
+            mock(ScheduleMapper.class),
+            new OncallScheduleGenerator(mock(FixedShiftService.class))
+    );
 
     @Test
     void rejectsGroupTargetWithoutGroupIdAndCode() {

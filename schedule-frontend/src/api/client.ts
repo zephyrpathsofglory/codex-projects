@@ -4,6 +4,7 @@ import type {
   FixedShiftPeriod,
   FixedShiftRequest,
   GroupEntity,
+  OncallEntity,
   ScheduleEntity,
   UserEntity
 } from '../types/domain';
@@ -47,6 +48,14 @@ export function createApiClient(baseUrl: string, fetcher: FetchLike = fetch) {
       request<FixedShift>('/fixed-shifts', jsonPost(body)),
     getFixedShiftPeriods: (id: number) =>
       request<FixedShiftPeriod[]>(`/fixed-shifts/${id}/periods`),
+    listOncalls: () => request<OncallEntity[]>('/oncalls'),
+    createOncall: (body: CreateScheduleBatchRequest) =>
+      request<OncallEntity>('/oncalls', jsonPost(body)),
+    updateOncall: (id: number, actorId: number, body: CreateScheduleBatchRequest) =>
+      request<OncallEntity>(`/oncalls/${id}`, jsonPut(body, actorId)),
+    getOncallSchedules: (id: number) =>
+      request<ScheduleEntity[]>(`/oncalls/${id}/schedules`),
+    importLegacyOncalls: () => request<OncallEntity[]>('/oncalls/import-legacy', { method: 'POST' }),
     listSchedules: () => request<ScheduleEntity[]>('/schedules'),
     createScheduleBatch: (body: CreateScheduleBatchRequest) =>
       request<ScheduleEntity[]>('/schedules/batch', jsonPost(body)),

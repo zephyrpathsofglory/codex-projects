@@ -105,7 +105,8 @@ class ScheduleBatchCreationTest {
         assertThat(created).extracting(ScheduleEntity::getPeriodName)
                 .containsExactlyInAnyOrder("AM", "AM", "PM", "PM");
         assertThat(created).extracting(ScheduleEntity::getCreator).containsOnly(1L);
-        assertThat(scheduleMapper.selectList(null)).hasSize(4);
+        assertThat(created).extracting(ScheduleEntity::getId)
+                .allSatisfy(id -> assertThat(scheduleMapper.selectById(id)).isNotNull());
     }
 
     @Test

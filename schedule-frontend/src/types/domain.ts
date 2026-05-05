@@ -94,3 +94,29 @@ export interface ScheduleEntity extends CreateScheduleBatchRequest {
   firstResponsibleMan?: number;
   secondResponsibleMan?: number;
 }
+
+export interface OncallEntity {
+  id?: number;
+  scheduleType: ScheduleType;
+  shiftType: ShiftType;
+  groupId?: number;
+  groupCode?: string;
+  productTreeLevel?: number;
+  productTreeCode?: string[];
+  productTreeName?: string[];
+  businessType: string;
+  name: string;
+  remark?: string;
+  enterpriseId: string;
+  creator: number;
+  fixedShiftId?: number;
+  fixedShiftName?: string;
+  dates?: string[];
+  fixedResponsibleMenJson?: string;
+  flexDurationsJson?: string;
+  adminIds?: number[];
+  appIds?: number[];
+  legacyImported?: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+}

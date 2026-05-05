@@ -14,6 +14,7 @@ import java.util.List;
 public class ScheduleEntity {
     @TableId(type = IdType.AUTO)
     private Long id;
+    private Long oncallId;
     private LocalDateTime startTimestamp;
     private LocalDateTime endTimestamp;
     private ScheduleType scheduleType;
@@ -47,6 +48,14 @@ public class ScheduleEntity {
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public Long getOncallId() {
+        return oncallId;
+    }
+
+    public void setOncallId(Long oncallId) {
+        this.oncallId = oncallId;
     }
 
     public LocalDateTime getStartTimestamp() {

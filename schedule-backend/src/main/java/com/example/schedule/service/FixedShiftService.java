@@ -61,12 +61,30 @@ public class FixedShiftService {
                 .toList();
         for (int i = 0; i < sorted.size(); i++) {
             FixedShiftPeriodRequest current = sorted.get(i);
-            if (current.startTime() == null || current.endTime() == null || !current.startTime().isBefore(current.endTime())) {
+            if (current.startTime() == null || current.endTime() == null || !isValidPeriod(current)) {
                 throw new IllegalArgumentException("period startTime must be before endTime");
             }
-            if (i > 0 && sorted.get(i - 1).endTime().isAfter(current.startTime())) {
+            if (i > 0 && effectiveEndMinutes(sorted.get(i - 1)) > toMinutes(current.startTime())) {
                 throw new IllegalArgumentException("fixed shift periods overlap");
             }
         }
+    }
+
+    private boolean isValidPeriod(FixedShiftPeriodRequest period) {
+        return period.startTime().isBefore(period.endTime())
+                || period.endTime().equals(java.time.LocalTime.MIDNIGHT)
+                && !period.startTime().equals(java.time.LocalTime.MIDNIGHT);
+    }
+
+    private int effectiveEndMinutes(FixedShiftPeriodRequest period) {
+        if (period.endTime().equals(java.time.LocalTime.MIDNIGHT)
+                && !period.startTime().equals(java.time.LocalTime.MIDNIGHT)) {
+            return 24 * 60;
+        }
+        return toMinutes(period.endTime());
+    }
+
+    private int toMinutes(java.time.LocalTime time) {
+        return time.getHour() * 60 + time.getMinute();
     }
 }

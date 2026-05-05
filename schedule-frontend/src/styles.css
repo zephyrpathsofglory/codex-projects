@@ -153,6 +153,15 @@ h2 {
   margin-bottom: 14px;
 }
 
+.toolbar {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.subsection {
+  margin-top: 20px;
+}
+
 .inline-form,
 .form-grid,
 .stack-form,
