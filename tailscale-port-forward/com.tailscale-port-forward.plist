@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.tailscale-port-forward</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/bin/tailscale-port-forward</string>
+        <string>/etc/tailscale-port-forward/config.json</string>
+    </array>
+
+    <!-- Restart automatically if it exits -->
+    <key>KeepAlive</key>
+    <dict>
+        <key>SuccessfulExit</key>
+        <false/>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <!-- Wait 5 s before restarting after a crash -->
+    <key>ThrottleInterval</key>
+    <integer>5</integer>
+
+    <key>StandardOutPath</key>
+    <string>/var/log/tailscale-port-forward.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/var/log/tailscale-port-forward.error.log</string>
+</dict>
+</plist>

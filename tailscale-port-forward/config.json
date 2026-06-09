@@ -1,0 +1,9 @@
+{
+  "check_interval_seconds": 30,
+  "log_file": "/var/log/tailscale-port-forward.log",
+  "ports": [
+    { "local_port": 8080 },
+    { "local_port": 3000 },
+    { "local_port": 5432, "remote_port": 5432 }
+  ]
+}
